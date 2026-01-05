@@ -58,13 +58,13 @@ export default function Home() {
   ];
 
   const certifications = [
-    { name: "CompTIA Security+", icon: <Shield className="w-5 h-5 text-[#FF6600]" /> },
-    { name: "Cisco CCNA", icon: <Network className="w-5 h-5 text-[#00BCEB]" /> },
-    { name: "Certified Ethical Hacker (CEH)", icon: <Lock className="w-5 h-5 text-[#A2D33C]" /> },
-    { name: "AWS Cloud Practitioner", icon: <Globe className="w-5 h-5 text-[#FF9900]" /> },
-    { name: "Cysa+", icon: <Shield className="w-5 h-5 text-[#FF6600]" /> },
-    { name: "Splunk Core Certified", icon: <Terminal className="w-5 h-5 text-[#ED1C24]" /> },
-    { name: "Ejpt", icon: <Lock className="w-5 h-5 text-[#000000]" /> }
+    { name: "CompTIA Security+", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/CompTIA_Security%2B_Logo.svg/512px-CompTIA_Security%2B_Logo.svg.png" },
+    { name: "Cisco CCNA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png" },
+    { name: "Certified Ethical Hacker (CEH)", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/EC-Council_Logo.svg/1200px-EC-Council_Logo.svg.png" },
+    { name: "AWS Cloud Practitioner", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/1024px-Amazon_Web_Services_Logo.svg.png" },
+    { name: "Cysa+", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/CompTIA_Security%2B_Logo.svg/512px-CompTIA_Security%2B_Logo.svg.png" },
+    { name: "Splunk Core Certified", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Splunk_logo.svg/2560px-Splunk_logo.svg.png" },
+    { name: "Ejpt", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Logo_of_eLearnSecurity.png" }
   ];
 
   const projects = [
@@ -140,7 +140,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="px-6 md:px-12 max-w-7xl mx-auto pt-32">
+      <main className="px-6 md:px-12 h-full max-w-7xl mx-auto pt-32">
         <section className="py-24 md:py-32">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -258,8 +258,8 @@ export default function Home() {
                   {...fadeInUp}
                   className="flex items-center gap-5 p-6 border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all group"
                 >
-                  <div className="grayscale group-hover:grayscale-0 transition-all scale-125">
-                    {cert.icon}
+                  <div className="w-10 h-10 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                    <img src={cert.logo} alt={cert.name} className="max-w-full max-h-full object-contain" />
                   </div>
                   <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground group-hover:text-white transition-colors">{cert.name}</span>
                 </motion.div>
@@ -319,38 +319,38 @@ export default function Home() {
           <div className="space-y-8">
             <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter italic">Let's Connect.</h2>
             <p className="text-muted-foreground text-lg max-w-sm">
-              Open to new opportunities in Security Engineering and Incident Response.
+              Open to <span className="text-white font-medium">Network Security</span>, <span className="text-white font-medium">Security Analyst</span>, <span className="text-white font-medium">Incident Response</span>, and <span className="text-white font-medium">Security Engineering</span> positions.
             </p>
           </div>
           
-          <div className="space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <a href="mailto:harshavardhanus.official@gmail.com" className="group">
+          <div className="space-y-8 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+              <a href="mailto:harshavardhanus.official@gmail.com" className="group block min-w-0">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">Email</p>
-                <div className="flex items-center gap-2 group-hover:text-emerald-400 transition-colors">
-                  <Mail className="w-4 h-4" />
-                  <span className="text-sm font-medium">harshavardhanus.official@gmail.com</span>
+                <div className="flex items-center gap-3 group-hover:text-emerald-400 transition-colors">
+                  <Mail className="w-5 h-5 shrink-0" />
+                  <span className="text-sm font-medium truncate">harshavardhanus.official@gmail.com</span>
                 </div>
               </a>
-              <div className="group">
+              <div className="group block min-w-0">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">Phone</p>
-                <div className="flex items-center gap-2 transition-colors">
-                  <Phone className="w-4 h-4" />
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 shrink-0" />
                   <span className="text-sm font-medium">240 940 5755</span>
                 </div>
               </div>
-              <a href="https://www.linkedin.com/in/harsha-vardhan-u-s-7547691ab/" target="_blank" rel="noopener noreferrer" className="group">
+              <a href="https://www.linkedin.com/in/harsha-vardhan-u-s-7547691ab/" target="_blank" rel="noopener noreferrer" className="group block min-w-0">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">LinkedIn</p>
-                <div className="flex items-center gap-2 group-hover:text-emerald-400 transition-colors">
-                  <Linkedin className="w-4 h-4" />
-                  <span className="text-sm font-medium">/in/harsha-vardhan</span>
+                <div className="flex items-center gap-3 group-hover:text-emerald-400 transition-colors">
+                  <Linkedin className="w-5 h-5 shrink-0" />
+                  <span className="text-sm font-medium truncate">/in/harsha-vardhan</span>
                 </div>
               </a>
-              <a href="https://github.com/Harsha-Vardhan-cmd" target="_blank" rel="noopener noreferrer" className="group">
+              <a href="https://github.com/Harsha-Vardhan-cmd" target="_blank" rel="noopener noreferrer" className="group block min-w-0">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">GitHub</p>
-                <div className="flex items-center gap-2 group-hover:text-emerald-400 transition-colors">
-                  <Github className="w-4 h-4" />
-                  <span className="text-sm font-medium">/Harsha-Vardhan-cmd</span>
+                <div className="flex items-center gap-3 group-hover:text-emerald-400 transition-colors">
+                  <Github className="w-5 h-5 shrink-0" />
+                  <span className="text-sm font-medium truncate">/Harsha-Vardhan-cmd</span>
                 </div>
               </a>
             </div>
