@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import grainBg from "@assets/generated_images/minimalist_grain_texture_background.png";
+import secPlusLogo from "@assets/WhatsApp_Image_2026-01-05_at_15.40.05_1767645626842.jpeg";
 
 export default function Home() {
   const experiences = [
@@ -58,7 +59,7 @@ export default function Home() {
   ];
 
   const certifications = [
-    { name: "CompTIA Security+", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/CompTIA_Security%2B_Logo.svg/512px-CompTIA_Security%2B_Logo.svg.png" },
+    { name: "CompTIA Security+", logo: secPlusLogo },
     { name: "Cisco CCNA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png" },
     { name: "Certified Ethical Hacker (CEH)", logo: "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/EC-Council_Logo.svg/1200px-EC-Council_Logo.svg.png" },
     { name: "AWS Cloud Practitioner", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/1024px-Amazon_Web_Services_Logo.svg.png" },
@@ -258,7 +259,7 @@ export default function Home() {
                   {...fadeInUp}
                   className="flex items-center gap-5 p-6 border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all group"
                 >
-                  <div className="w-10 h-10 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                  <div className="w-12 h-12 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden bg-white/5 p-1">
                     <img src={cert.logo} alt={cert.name} className="max-w-full max-h-full object-contain" />
                   </div>
                   <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground group-hover:text-white transition-colors">{cert.name}</span>
