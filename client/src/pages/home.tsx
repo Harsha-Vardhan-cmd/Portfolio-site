@@ -2,18 +2,16 @@ import { motion } from "framer-motion";
 import { 
   ArrowUpRight, 
   Terminal, 
-  Globe, 
   Mail, 
   Linkedin, 
   Github,
-  Download,
+  Code,
   Shield,
-  Award,
-  Cpu,
-  Server,
-  Code
+  CheckCircle2,
+  Globe,
+  Lock,
+  Network
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import grainBg from "@assets/generated_images/minimalist_grain_texture_background.png";
 
@@ -54,8 +52,13 @@ export default function Home() {
   ];
 
   const certifications = [
-    "CompTIA Security+", "Cisco CCNA", "Ejpt", "AWS Cloud Practitioner", 
-    "Certified Ethical Hacker (CEH)", "Cysa+", "Splunk Core Certified"
+    { name: "CompTIA Security+", icon: <Shield className="w-5 h-5 text-[#FF6600]" /> },
+    { name: "Cisco CCNA", icon: <Network className="w-5 h-5 text-[#00BCEB]" /> },
+    { name: "Certified Ethical Hacker (CEH)", icon: <Lock className="w-5 h-5 text-[#A2D33C]" /> },
+    { name: "AWS Cloud Practitioner", icon: <Globe className="w-5 h-5 text-[#FF9900]" /> },
+    { name: "Cysa+", icon: <Shield className="w-5 h-5 text-[#FF6600]" /> },
+    { name: "Splunk Core Certified", icon: <Terminal className="w-5 h-5 text-[#ED1C24]" /> },
+    { name: "Ejpt", icon: <Lock className="w-5 h-5 text-[#000000]" /> }
   ];
 
   const projects = [
@@ -76,11 +79,26 @@ export default function Home() {
     }
   ];
 
-  const skills = {
-    "Networking": ["TCP/IP", "DNS", "Wireshark", "WAF", "PfSense", "Fortigate"],
-    "Tools": ["Splunk", "Grafana", "Kibana", "Jenkins", "Nessus", "Burp Suite"],
-    "Cloud/OS": ["AWS", "Linux (Ubuntu/Arch)", "Kafka", "Prometheus"]
-  };
+  const skills = [
+    {
+      category: "Networking & Security",
+      icon: <Shield className="w-6 h-6" />,
+      items: ["TCP/IP", "DNS", "Wireshark", "WAF", "PfSense", "Fortigate", "DDoS Mitigation"],
+      color: "border-blue-500/20"
+    },
+    {
+      category: "Tools & Analytics",
+      icon: <Terminal className="w-6 h-6" />,
+      items: ["Splunk", "Grafana", "Kibana", "Jenkins", "Nessus", "Burp Suite", "Zabbix"],
+      color: "border-purple-500/20"
+    },
+    {
+      category: "Development & Cloud",
+      icon: <Code className="w-6 h-6" />,
+      items: ["Python", "C", "Bash", "JavaScript", "AWS", "Linux (Ubuntu/Arch)", "Kafka"],
+      color: "border-emerald-500/20"
+    }
+  ];
 
   const fadeInUp = {
     initial: { opacity: 0, y: 20 },
@@ -91,7 +109,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-white selection:text-black font-sans">
-      {/* Texture Overlay */}
       <div 
         className="fixed inset-0 pointer-events-none opacity-20 z-50 mix-blend-overlay"
         style={{ backgroundImage: `url(${grainBg})` }}
@@ -102,74 +119,112 @@ export default function Home() {
           <div className="font-heading font-bold text-xl tracking-tighter uppercase">HV.</div>
           <nav className="hidden md:flex gap-8 text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
             <a href="#work" className="hover:text-foreground transition-colors">Experience</a>
+            <a href="#skills" className="hover:text-foreground transition-colors">Skills</a>
             <a href="#projects" className="hover:text-foreground transition-colors">Projects</a>
             <a href="#certs" className="hover:text-foreground transition-colors">Certs</a>
           </nav>
           <Button variant="outline" size="sm" className="rounded-none border-border hover:bg-white hover:text-black transition-all text-[10px] uppercase tracking-widest font-mono" asChild>
-            <a href="/resume.pdf" target="_blank">Download Resume</a>
+            <a href="/resume.pdf" target="_blank">View Resume</a>
           </Button>
         </div>
       </header>
 
       <main className="px-6 md:px-12 max-w-7xl mx-auto pt-32">
-        {/* Hero */}
         <section className="py-24 md:py-32">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex items-center gap-2 mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              <span className="w-8 h-px bg-muted-foreground/30"></span>
-              Security & Network Engineer
+            <div className="flex items-center gap-3 mb-8">
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-500 font-bold">
+                Actively seeking new opportunities
+              </span>
             </div>
-            <h1 className="text-6xl md:text-9xl font-heading font-bold tracking-tighter leading-[0.85] mb-12">
+            
+            <h1 className="text-6xl md:text-[10rem] font-heading font-bold tracking-tighter leading-[0.8] mb-12">
               HARSHA <br /> VARDHAN
             </h1>
+            
             <div className="grid md:grid-cols-2 gap-12 items-end">
-              <p className="text-muted-foreground text-xl md:text-2xl leading-tight text-balance">
-                Specializing in NOC/SOC operations, incident response, and security engineering. Based in Maryland.
-              </p>
-              <div className="flex gap-6">
-                <a href="mailto:harsha09@umd.edu" className="group flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest bg-white text-black px-6 py-3 hover:invert transition-all">
-                  Contact <ArrowUpRight className="w-3 h-3" />
-                </a>
-                <div className="flex items-center gap-4 text-muted-foreground/50">
-                   <a href="#" className="hover:text-foreground transition-colors"><Linkedin className="w-5 h-5" /></a>
-                   <a href="#" className="hover:text-foreground transition-colors"><Github className="w-5 h-5" /></a>
+              <div className="space-y-6">
+                <p className="text-muted-foreground text-2xl md:text-3xl leading-[1.1] text-balance font-medium text-white">
+                  Security & Network Engineer specializing in Incident Response and threat mitigation.
+                </p>
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-lg">
+                  Currently pursuing M.Eng in Cybersecurity at UMD. Looking for roles in SOC Engineering, Network Security, and Infrastructure Defense.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="rounded-none bg-white text-black hover:invert px-10 h-14 font-mono text-xs uppercase tracking-widest" asChild>
+                  <a href="mailto:harsha09@umd.edu">Hire Me <ArrowUpRight className="ml-2 w-4 h-4" /></a>
+                </Button>
+                <div className="flex items-center gap-6 px-4">
+                   <a href="#" className="text-muted-foreground/50 hover:text-white transition-colors"><Linkedin className="w-6 h-6" /></a>
+                   <a href="#" className="text-muted-foreground/50 hover:text-white transition-colors"><Github className="w-6 h-6" /></a>
                 </div>
               </div>
             </div>
           </motion.div>
         </section>
 
-        {/* Experience Section */}
+        <section id="skills" className="py-32 border-t border-border">
+          <div className="grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-12 mb-12">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground mb-4">Core Competencies</h2>
+              <p className="text-4xl md:text-6xl font-heading font-bold">Technical Arsenal.</p>
+            </div>
+            <div className="lg:col-span-12 grid md:grid-cols-3 gap-6">
+              {skills.map((skillGroup, i) => (
+                <motion.div 
+                  key={i}
+                  {...fadeInUp}
+                  className={`p-10 border ${skillGroup.color} bg-white/[0.02] backdrop-blur-sm group hover:bg-white/[0.04] transition-all`}
+                >
+                  <div className="mb-8 p-3 w-fit bg-white/5 rounded-full text-white">
+                    {skillGroup.icon}
+                  </div>
+                  <h3 className="text-2xl font-heading font-bold mb-6">{skillGroup.category}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {skillGroup.items.map(skill => (
+                      <span key={skill} className="px-3 py-1.5 border border-white/10 text-[10px] font-mono uppercase tracking-wider text-muted-foreground group-hover:text-white transition-colors">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="work" className="py-24 border-t border-border">
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
-              <h2 className="sticky top-24 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Professional Experience</h2>
+              <h2 className="sticky top-24 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Professional History</h2>
             </div>
             <div className="lg:col-span-8 space-y-20">
               {experiences.map((exp, i) => (
                 <motion.div key={i} {...fadeInUp} className="group border-b border-border pb-12 last:border-0">
                   <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
                     <div>
-                      <h3 className="text-3xl font-heading font-bold mb-1">{exp.company}</h3>
+                      <h3 className="text-3xl font-heading font-bold mb-1 group-hover:text-emerald-400 transition-colors">{exp.company}</h3>
                       <p className="text-lg text-muted-foreground font-medium">{exp.role}</p>
                     </div>
-                    <span className="font-mono text-xs text-muted-foreground tabular-nums whitespace-nowrap">{exp.period}</span>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">{exp.period}</span>
                   </div>
                   <ul className="space-y-4 mb-8">
                     {exp.points.map((point, idx) => (
                       <li key={idx} className="text-muted-foreground/80 leading-relaxed flex gap-3 text-sm">
-                        <span className="text-white mt-1.5">•</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
                         {point}
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2">
                     {exp.tags.map(tag => (
-                      <span key={tag} className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/60 border border-border/50 px-2 py-1">
+                      <span key={tag} className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/40 bg-white/5 px-2 py-1">
                         {tag}
                       </span>
                     ))}
@@ -180,39 +235,39 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Certifications (New Section) */}
-        <section id="certs" className="py-24 border-t border-border bg-muted/20">
+        <section id="certs" className="py-32 border-t border-border">
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Accreditation</h2>
             </div>
-            <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {certifications.map((cert, i) => (
                 <motion.div 
                   key={i} 
                   {...fadeInUp}
-                  className="flex items-center gap-4 p-5 border border-border/50 hover:bg-white/5 transition-colors group"
+                  className="flex items-center gap-5 p-6 border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all group"
                 >
-                  <Award className="w-5 h-5 text-muted-foreground group-hover:text-white transition-colors" />
-                  <span className="text-sm font-medium tracking-tight">{cert}</span>
+                  <div className="grayscale group-hover:grayscale-0 transition-all scale-125">
+                    {cert.icon}
+                  </div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground group-hover:text-white transition-colors">{cert.name}</span>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Projects Grid */}
-        <section id="projects" className="py-24 border-t border-border">
+        <section id="projects" className="py-24 border-t border-border bg-white/[0.01]">
           <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 px-6">
               <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Featured Projects</h2>
             </div>
-            <div className="lg:col-span-8 grid md:grid-cols-2 gap-6">
+            <div className="lg:col-span-8 grid md:grid-cols-2 gap-6 pr-6">
               {projects.map((project, i) => (
                 <motion.div 
                   key={i} 
                   {...fadeInUp}
-                  className="p-10 border border-border hover:border-white transition-all group relative overflow-hidden"
+                  className="p-10 border border-white/10 hover:border-white transition-all group bg-background"
                 >
                   <div className="relative z-10">
                     <h4 className="text-2xl font-heading font-bold mb-4">{project.title}</h4>
@@ -226,55 +281,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Skills Bento */}
-        <section className="py-24 border-t border-border">
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Technical Stack</h2>
-            </div>
-            <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
-              {Object.entries(skills).map(([category, items], i) => (
-                <div key={i}>
-                  <h5 className="font-mono text-[10px] uppercase tracking-[0.2em] mb-6 text-white">{category}</h5>
-                  <ul className="space-y-3">
-                    {items.map(item => (
-                      <li key={item} className="text-sm text-muted-foreground hover:text-white transition-colors cursor-default">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Education */}
         <section className="py-24 border-t border-border">
            <div className="grid lg:grid-cols-12 gap-12">
              <div className="lg:col-span-4">
                <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Academic</h2>
              </div>
              <div className="lg:col-span-8 space-y-12">
-                <div>
-                   <h4 className="text-2xl font-heading font-bold">M.Eng Cybersecurity</h4>
+                <div className="group">
+                   <h4 className="text-2xl font-heading font-bold group-hover:text-emerald-400 transition-colors">M.Eng Cybersecurity</h4>
                    <p className="text-muted-foreground">University of Maryland College Park • 2025—Present</p>
                 </div>
-                <div>
-                   <h4 className="text-2xl font-heading font-bold">B.Eng Computer Science</h4>
+                <div className="group">
+                   <h4 className="text-2xl font-heading font-bold group-hover:text-emerald-400 transition-colors">B.Eng Computer Science</h4>
                    <p className="text-muted-foreground">Sri Sairam Engineering College • 2019—2023</p>
-                   <p className="text-xs font-mono mt-2 text-muted-foreground/50">GPA: 3.7 / 4.0</p>
+                   <p className="text-xs font-mono mt-2 text-muted-foreground/50 uppercase tracking-widest">GPA: 3.7 / 4.0</p>
                 </div>
              </div>
            </div>
         </section>
       </main>
 
-      <footer className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t border-border mt-24">
+      <footer className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-border mt-24">
         <div className="flex flex-col md:flex-row justify-between items-end gap-12">
           <div className="max-w-xl">
-            <h2 className="text-5xl md:text-7xl font-heading font-bold tracking-tighter mb-8 italic">Let's build.</h2>
-            <a href="mailto:harsha09@umd.edu" className="text-2xl md:text-3xl text-muted-foreground hover:text-white transition-all underline underline-offset-[12px] decoration-border hover:decoration-white">harsha09@umd.edu</a>
+            <h2 className="text-6xl md:text-8xl font-heading font-bold tracking-tighter mb-8 italic">Let's work.</h2>
+            <a href="mailto:harsha09@umd.edu" className="text-2xl md:text-3xl text-muted-foreground hover:text-emerald-400 transition-all underline underline-offset-[12px] decoration-border hover:decoration-emerald-400">harsha09@umd.edu</a>
           </div>
           <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground/30">
             © 2026 Harsha Vardhan
